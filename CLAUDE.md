@@ -1,5 +1,19 @@
 # CLAUDE.md — Poker Pipeline V2
 
+## Database Rule (read first)
+**Never write to the database except through the pipeline.** Only
+`generate_dashboard.py` / `main.py` (ingest + mappings) may create or change
+`poker.db`. For analysis, use a read-only connection or the read-only copy:
+```python
+sqlite3.connect("file:poker.db?mode=ro", uri=True)   # any write raises an error
+```
+```bash
+python tools/db_safety.py ro-copy    # makes poker_readonly.db (read-only file)
+```
+Never touch the backup vault (`%OneDrive%\PokerDBVault`). Before an agent session: `git status` clean (commit first) and
+optionally `python tools/db_safety.py backup`; afterwards review `git diff`
+and run `python tools/db_safety.py snapshot` to compare data against last time.
+
 ## Project Overview
 Python ELT pipeline: JSON poker replay files -> SQLite -> interactive SVG charts -> self-contained HTML dashboard -> GitHub Pages.
 
