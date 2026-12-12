@@ -1,5 +1,13 @@
 # Database (rebuilt from raw JSON on every CI run)
 poker.db
+# Any SQLite file or sidecar (read-only copies, worktree DBs, journals).
+# Backups live in the vault outside the repo; see tools/db_safety.py.
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
 
 # Python
 __pycache__/
