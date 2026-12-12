@@ -18,7 +18,11 @@ $log = Join-Path $logs ("monthly_{0:yyyyMMdd_HHmmss}.log" -f (Get-Date))
 
 Push-Location $project
 try {
-    & $python (Join-Path $PSScriptRoot 'db_safety.py') monthly --vault $vault *>&1 |
+    # Python's stderr (e.g. a traceback) must not abort the run in
+    # Windows PowerShell 5.1, so relax error handling and stringify it.
+    $ErrorActionPreference = 'Continue'
+    & $python (Join-Path $PSScriptRoot 'db_safety.py') monthly --vault $vault 2>&1 |
+        ForEach-Object { "$_" } |
         Tee-Object -FilePath $log
     $rc = $LASTEXITCODE
 } finally {

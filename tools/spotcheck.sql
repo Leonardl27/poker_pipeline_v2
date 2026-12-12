@@ -17,7 +17,7 @@ UNION ALL SELECT 'rows', 'canonical_players', COUNT(*) FROM canonical_players
 UNION ALL SELECT 'rows', 'player_mappings',   COUNT(*) FROM player_mappings;
 
 -- 2. Grand total of all net gains. Not exactly 0 in this data, so don't
---    expect 0; just watch that it only moves when a session is added.
+--    expect 0. Just watch that it only moves when a session is added.
 SELECT 'check' AS section, 'sum_net_gain_all_hands' AS item,
        COALESCE(SUM(net_gain), 0) AS value
 FROM hand_players;
