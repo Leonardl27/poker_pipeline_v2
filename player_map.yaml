@@ -93,6 +93,8 @@ canonical_players:
         nickname: "HughMungus"
       - id: "2Isc6unqDB"
         nickname: "Big Chungus"
+      - id: "vMKUQE5PTE"
+        nickname: "Hugh Mungus"
 
   - id: 5
     name: "Carl Nelson"
@@ -217,6 +219,8 @@ canonical_players:
         nickname: "kevbot"
       - id: "4HiZJGv1Zm"
         nickname: "Kev Bombadil"
+      - id: "4HiZJGv1Zm"
+        nickname: "420kevbot"
       - id: "X0oOirQ0_D"
         nickname: "Kevin"
 
@@ -369,7 +373,7 @@ canonical_players:
         nickname: "Buttsoup"
 
   - id: 28
-    name: "Jordan Kraft"
+    name: "Jordan Maahs"
     aliases:
       - id: "npzGGDUXqm"
         nickname: "Cactus Hands"
