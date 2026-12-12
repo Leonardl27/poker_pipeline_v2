@@ -129,6 +129,8 @@ canonical_players:
         nickname: "eric"
       - id: "q3sY-sdspc"
         nickname: "Eric"
+      - id: "eXaffvHcRd"
+        nickname: "eric"
 
   - id: 7
     name: "Joe Laverdure"
@@ -213,6 +215,8 @@ canonical_players:
         nickname: "Kev Dog v2.0"
       - id: "4HiZJGv1Zm"
         nickname: "kevbot"
+      - id: "4HiZJGv1Zm"
+        nickname: "Kev Bombadil"
       - id: "X0oOirQ0_D"
         nickname: "Kevin"
 
@@ -279,6 +283,8 @@ canonical_players:
         nickname: "BLIND LEADETH"
       - id: "H2yfYQ2Jcf"
         nickname: "Daddy Dan"
+      - id: "H2yfYQ2Jcf"
+        nickname: "Blind Dan"
 
   - id: 17
     name: "Trek Wilhelmi"
@@ -366,4 +372,6 @@ canonical_players:
     name: "Jordan Kraft"
     aliases:
       - id: "npzGGDUXqm"
+        nickname: "Cactus Hands"
+      - id: "OIEN9Vn256"
         nickname: "Cactus Hands"
