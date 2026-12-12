@@ -165,10 +165,11 @@ def run_spotcheck(db: Path) -> str:
     conn = connect_readonly(db)
     lines = []
     try:
-        # Split on ';' at statement ends; the file has no ';' inside strings.
-        for stmt in (s.strip() for s in sql.split(";")):
-            body = "\n".join(l for l in stmt.splitlines()
-                             if not l.strip().startswith("--")).strip()
+        # Drop comment lines first (they may contain ';'), then split on ';'
+        # at statement ends. The queries have no ';' inside string literals.
+        code = "\n".join(l for l in sql.splitlines()
+                         if not l.strip().startswith("--"))
+        for body in (s.strip() for s in code.split(";")):
             if not body:
                 continue
             for section, item, value in conn.execute(body):
